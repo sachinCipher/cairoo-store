@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>CAIROO — Administration Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Italiana&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="topline">
+    CAIROO MANAGEMENT SYSTEM <i></i> SECURE STORE ADMINISTRATION
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <a class="logo" href="index.html">CAIROO</a>
+    
+    <nav>
+      <a href="index.html">&larr; View Storefront</a>
+      <a href="products.html?gender=Boys">Boys Catalog</a>
+      <a href="products.html?gender=Girls">Girls Catalog</a>
+    </nav>
+
+    <div class="actions">
+      <div id="authActions" style="display: none; align-items: center; gap: 12px;">
+        <span id="adminUsernameBadge" style="font-size: 10px; letter-spacing: 0.12em; color: var(--gold-accent); text-transform: uppercase;"></span>
+        <button id="openChangePassBtn" class="admin-btn secondary" style="padding: 6px 12px; font-size: 9px;">
+          PASSWORD
+        </button>
+        <button id="logoutBtn" class="admin-btn secondary" style="padding: 6px 14px; font-size: 9px;">
+          LOG OUT
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+
+    <!-- 1. Secure Admin Sign In -->
+    <section id="loginSection" class="login-card">
+      <p class="eyebrow">RESTRICTED PORTAL</p>
+      <h2>Admin Sign In</h2>
+      <p>Authenticate with administrator credentials to manage products, pricing, stock, and photography.</p>
+      
+      <form id="loginForm">
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="adminUsername">Username</label>
+          <input type="text" id="adminUsername" required placeholder="Enter admin username" autocomplete="username">
+        </div>
+
+        <div class="field" style="margin-bottom: 22px;">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" required placeholder="Enter password" autocomplete="current-password">
+        </div>
+
+        <button type="submit" class="admin-btn" style="width: 100%;" id="loginSubmitBtn">SIGN IN TO DASHBOARD &rarr;</button>
+        <p id="loginError" style="color: #ef4444; font-size: 11px; margin-top: 14px; text-align: center;"></p>
+      </form>
+    </section>
+
+    <!-- 2. Dashboard & Product Management (Shown after login) -->
+    <div id="dashboardSection" style="display: none;">
+      <!-- Dashboard Top Header -->
+      <div class="admin-header">
+        <div>
+          <p class="eyebrow">CATALOGUE &amp; INVENTORY MANAGEMENT</p>
+          <h1>Store Administration</h1>
+        </div>
+        <button class="admin-btn" id="scrollToFormBtn">+ ADD NEW PRODUCT</button>
+      </div>
+
+      <!-- Quick Metrics Overview -->
+      <div class="admin-stats">
+        <div class="stat-box">
+          <span>Total Products</span>
+          <strong id="statTotalProducts">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Units In Stock</span>
+          <strong id="statTotalUnits">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Low Stock Items (&le;5)</span>
+          <strong id="statLowStock" style="color: #fbbf24;">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Active Categories</span>
+          <strong id="statCategories">0</strong>
+        </div>
+      </div>
+
+      <!-- Add / Edit Product Form -->
+      <section class="admin-form-card" id="formCard">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+          <h3 id="formHeading">Add New Product</h3>
+          <span style="font-size: 10px; color: var(--gold-accent); text-transform: uppercase; letter-spacing: 0.1em;">Direct Database Synchronization</span>
+        </div>
+
+        <form id="productForm">
+          <input type="hidden" id="editProductId">
+
+          <div class="admin-grid-form">
+            <!-- Product Name -->
+            <div class="field">
+              <label for="prodName">Product Title *</label>
+              <input type="text" id="prodName" required placeholder="e.g. Damascus Steel Signet">
+            </div>
+
+            <!-- SKU -->
+            <div class="field">
+              <label for="prodSku">SKU Code *</label>
+              <input type="text" id="prodSku" required placeholder="e.g. RNG-008">
+            </div>
+
+            <!-- Gender Section -->
+            <div class="field">
+              <label for="prodGender">Section (Audience) *</label>
+              <select id="prodGender" required>
+                <option value="Boys">Boys (For Him)</option>
+                <option value="Girls">Girls (For Her)</option>
+              </select>
+            </div>
+
+            <!-- Category -->
+            <div class="field">
+              <label for="prodCategory">Category *</label>
+              <select id="prodCategory" required>
+                <option value="Chains">Chains</option>
+                <option value="Rings">Rings</option>
+                <option value="Bracelets">Bracelets</option>
+                <option value="Studs">Studs</option>
+              </select>
+            </div>
+
+            <!-- Price in INR -->
+            <div class="field">
+              <label for="prodPrice">Price in Indian Rupees (₹) *</label>
+              <input type="number" id="prodPrice" min="0" step="1" required placeholder="1299">
+            </div>
+
+            <!-- Stock Count -->
+            <div class="field">
+              <label for="prodStock">Stock Quantity *</label>
+              <input type="number" id="prodStock" min="0" step="1" required placeholder="15">
+            </div>
+
+            <!-- Image Preset / Upload / Path -->
+            <div class="field full">
+              <label for="prodImage">Product Photography (Product-only, no faces/models) *</label>
+              <div style="display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 10px;">
+                <select id="prodImagePreset">
+                  <option value="">Choose Asset Preset...</option>
+                  <option value="assets/chain.jpg">assets/chain.jpg (Boys Chain)</option>
+                  <option value="assets/hero-chain.jpg">assets/hero-chain.jpg (Obsidian Chain)</option>
+                  <option value="assets/ring.jpg">assets/ring.jpg (Signet Ring)</option>
+                  <option value="assets/story-ring.jpg">assets/story-ring.jpg (Carbon Stealth Band)</option>
+                  <option value="assets/bracelet.jpg">assets/bracelet.jpg (Cuban Bracelet)</option>
+                  <option value="assets/studs.jpg">assets/studs.jpg (Minimal Studs)</option>
+                  <option value="assets/girls-chain.jpg">assets/girls-chain.jpg (Girls Radiant Chain)</option>
+                </select>
+
+                <div style="position: relative;">
+                  <input type="file" id="prodFileInput" accept="image/*" style="display: none;">
+                  <button type="button" class="admin-btn secondary" id="uploadTriggerBtn" style="width: 100%; height: 100%; padding: 8px;">
+                    Upload File...
+                  </button>
+                </div>
+
+                <input type="text" id="prodImage" placeholder="Or enter image URL / path" required>
+              </div>
+              <small id="uploadStatus" style="font-size: 10.5px; color: var(--gold-accent); margin-top: 4px; display: block;"></small>
+            </div>
+
+            <!-- Specifications -->
+            <div class="field">
+              <label for="prodMaterial">Material</label>
+              <input type="text" id="prodMaterial" placeholder="e.g. 316L Stainless Steel">
+            </div>
+
+            <div class="field">
+              <label for="prodFinish">Finish</label>
+              <input type="text" id="prodFinish" placeholder="e.g. Matte Black PVD">
+            </div>
+
+            <div class="field">
+              <label for="prodSizes">Available Sizes / Dimensions</label>
+              <input type="text" id="prodSizes" placeholder="e.g. US 8, 9, 10 or 55 cm">
+            </div>
+
+            <!-- Description -->
+            <div class="field full">
+              <label for="prodDescription">Product Description</label>
+              <textarea id="prodDescription" rows="3" placeholder="Describe the craftsmanship, weight, and silhouette..."></textarea>
+            </div>
+
+            <!-- Store Visibility -->
+            <div class="field">
+              <label for="prodActive">Store Visibility</label>
+              <select id="prodActive">
+                <option value="true">Visible on Storefront</option>
+                <option value="false">Hidden (Draft / Archived)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 14px; margin-top: 25px; align-items: center; flex-wrap: wrap;">
+            <button type="submit" class="admin-btn" id="saveBtn">SAVE PRODUCT</button>
+            <button type="button" class="admin-btn secondary" id="cancelBtn">CLEAR FORM</button>
+            <span id="formFeedback" style="font-size: 11px; color: var(--gold-accent);"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Search & Catalog Table -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <h3 style="font-family: var(--serif); font-size: 24px; font-weight: 400;">Current Store Inventory</h3>
+        <input type="text" id="filterInput" placeholder="Filter by title, SKU, or category..." style="background: #111; border: 1px solid var(--border-subtle); padding: 8px 14px; font-size: 12px; width: 280px; border-radius: 2px;">
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Preview</th>
+              <th>Product Title &amp; SKU</th>
+              <th>Collection / Category</th>
+              <th>Price (INR)</th>
+              <th>Stock Units</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody">
+            <!-- Populated via admin.js from API -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Change Password Modal -->
+  <div class="modal-backdrop" id="changePassModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" style="max-width: 440px;">
+      <button class="modal-close" id="closePassModalBtn" aria-label="Close modal">&times;</button>
+      <p class="eyebrow">SECURITY</p>
+      <h2>Change Password</h2>
+      <form id="changePasswordForm">
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" required placeholder="Enter current password">
+        </div>
+        <div class="field" style="margin-bottom: 22px;">
+          <label for="newPassword">New Password (Min 6 chars)</label>
+          <input type="password" id="newPassword" minlength="6" required placeholder="Enter new password">
+        </div>
+        <button type="submit" class="admin-btn" style="width: 100%;">UPDATE PASSWORD</button>
+        <p id="changePassFeedback" style="font-size: 11px; margin-top: 12px; text-align: center;"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
